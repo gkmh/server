@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="page('login.html')">로그인 1페이지</button>
+    <button onclick="page('login2.html')">로그인 2페이지</button>
+    <div id="recv"></div>
+    <script>
+        function page(url){
+
+            xhrasd=new XMLHttpRequest();
+            console.log(xhrasd);
+
+            xhrasd.open("GET", "/form/" + url);
+
+            xhrasd.send();
+
+            xhrasd.onreadystatechange=function(){
+                console.log(xhrasd.responseText);
+                let recv=document.getElementById("recv");
+                recv.innerHTML=xhrasd.responseText;
+            }
+        }
+    </script>
+</body>
+</html>

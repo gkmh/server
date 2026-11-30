@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        html{
+            scroll-behavior: smooth;
+            position: relative;
+        }
+        /* 페이지가 이쁘게 넘어감 */
+        body{
+            margin:0;
+            background-color: rgba(0,0,255,0.4);
+            position: relative;
+        }
+        .header{
+            background-color: rgba(255,255,0,0.8);
+            height: 50px;
+            position: fixed; /* width가 자동으로 줄어듦. */
+            width: 100%;
+        }
+        div{
+            width: 100%;
+            height: 400px;
+            font-size: 50px;
+            padding-top: 60px; /* .header의 height 50px보다 조금 더 간격 두고 */
+        }
+        div:nth-child(2){background-color: aliceblue;}
+        div:nth-child(3){background-color: aqua;}
+        div:nth-child(4){background-color: aliceblue;}
+        div:nth-child(5){background-color: aquamarine;}
+        .alarm{
+            background-color: white;
+            width: 200px;
+            height: 200px;
+            border: 2px solid red;
+            border-radius: 10px;
+            /* position: fixed; */
+            position: sticky;
+            top: 100px;
+            right: 40px;
+            font-size: 15px;
+        }
+        /* header에서 설정한 색땜시 div 색 설정시 번호+1 해줘야 함 */
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <a href="#home">홈</a>
+        <a href="#login">로그인</a>
+        <a href="#member">회원가입</a>
+        <a href="#board">게시판</a>
+    </header>
+    <div id="home">홈</div>
+    <div id="login">로그인</div>
+    <div id="member">회원가입</div>
+    <div id="board">게시판</div>
+    
+    <div class="alarm">
+        <h3>공지사항</h3>
+        <p>공지사항 안내드립니다</p>
+        <p>
+            <input type="checkbox" name="" id="state">오늘하루 보지않기
+            <input type="button" value="확인" onclick="state()">
+        </p>
+    </div>
+</body>
+</html>

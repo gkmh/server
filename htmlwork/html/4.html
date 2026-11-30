@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>제목</title>
+    <style>
+    :root{
+        --font-size:16px;
+        --text-color:#333333;
+        --bg-color:#f5f6fa;
+    }
+
+    *{box-sizing: border-box;}
+
+    body{
+        margin: 0;
+        font-family: Arial, sans-serif;
+        font-size: var(--font-size);
+        color: var(--text-color);
+        background: var(--bg-color);
+    }
+
+    h1,h2,h3,p{
+        margin-top: 0px;
+    }
+
+    a{
+        text-decoration: double;
+        color: inherit;
+    }
+
+    button{
+        cursor: pointer;
+        border: none;
+        color: white;
+        background: rgb(92,92,213);
+    }
+
+    button:hover{
+        opacity: 0.7;
+    }
+
+    .header{
+        background: #9647f0;
+        padding: 20px 20px;
+    }
+
+    .header>h2{color: white;}
+
+    .header, .main, .footer{
+        padding: 20px;
+    }
+
+    .menu{
+        display: flex;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .cards{
+        display: flex;
+        gap: 20px;
+    }
+
+    .card{
+        min-width: 200px;
+        border: 1px solid gray;
+        border-radius: 10px;
+        background-color: white;
+        padding: 10px;
+        box-shadow: 0 5px 10px #00000010
+    }
+
+    .card:hover{
+        background-color: rgb(31,223,237);
+        color: white;
+    }
+
+    .footer{
+        background: #9647f0;
+        color: white;
+        text-align: center;
+    }
+
+    .footer>div{
+        margin: 0 auto;
+    }
+
+    .footer p{
+        margin-bottom: 0 ;
+    }
+
+    html, body{
+        min-height: 100%;
+    }
+
+    body{
+        min-height: 100wh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .main{
+        flex:1;
+    }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h2>My Company</h2>
+    </header>
+
+    <main class="main">
+        <nav class="menu">
+            <a href="#">홈</a>
+            <a href="#">공지사항</a>
+            <a href="#">자료실</a>
+            <a href="#">고객센터</a>
+        </nav>
+        <h3>관리 대시보드</h3>
+        <p>업무 현황을 관리하는 페이지 입니다</p>
+
+        <section class="cards">
+            <article class="card">
+                <h3>회원수</h3>
+                <h2>1,250명</h2>
+                <button>상세보기</button>
+            </article>
+
+            <article class="card">
+                <h3>게시글</h3>
+                <h2>350건</h2>
+                <button>상세보기</button>
+            </article>
+
+            <article class="card">
+                <h3>문의사항</h3>
+                <h2>25건</h2>
+                <button>상세보기</button>
+            </article>
+        </section>
+    
+        <div>
+            <h2>회원검색</h2>
+            <input type="text" placeholder="회원 이름을 입력하세요">
+            <button>검색</button>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div>
+            <p>My Company</p>
+            <p>주소 : 서울시 마포구 | 대표전화 : 02-123-4567</p>
+            <p>이메일 : contact@mycompany.com</p>
+            <p>@2026 MY COMPANY.All Right Reserved</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- dataset은 사용자 정의 속성. data-@ 로 표기함. -->
+     <h3 id="title" data-name="hong" data-age="20">제목이다</h3>
+     <script>
+        const h3=document.getElementById("title");
+        console.log(h3.dataset.name); //h3에서 data-@로 속성 지정
+        console.log(h3.dataset.age); //불러올때는 앞부분 떼고 dataset으로
+        h3.dataset.myColor="red";
+        console.log(h3); //h3의 전 속성 출력. data- 포함 표기.
+     </script>
+</body>
+</html>

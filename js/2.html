@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+<body>
+    <div id="div1" class="div1" name="div1" onclick="" 
+    style="border: 1px solid red; background-color: aqua;">
+    </div>
+    <input type="text" name="" id="id" value="hongkilgong" readonly><br>
+    <input type="text" name="" id="id" value="hongkilgong" disabled><br>
+    <script>
+        obj=document.getElementById("div1");
+        obj.textContent="div에 입력";
+        obj.innerText="div에 텍스트 입력";
+        obj.innerHTML="<h1>div에 html 입력</h1>";
+        /* text에는 태그가 안 먹히고 html에는 먹힘 */
+        obj.style.border="5px solid blue";
+        /* style에 접근도 ok */
+        obj.style.color="green";
+        obj.style.backgroundColor="navy";
+        obj.onclick="location.href=1.html";
+        obj.hidden=false;
+        obj.readOnly=true; //대문자여부확인
+        obj.disabled=true;
+
+        arrobj=document.getElementsByTagName("html");
+        console.log(arrobj);
+        //태그네임으로 엘리먼트 가져올때 컬렉션은 배열
+        for(i=0; i<arrobj.length; i++){
+        console.log(arrobj[i])
+        }
+        //nodelist 집합
+        arrobj2=document.querySelectorAll("html");
+        console.log(arrobj2);
+        for(i=0; i<arrobj.length; i++){
+            console.log(arrobj2[i])
+        }
+        //차이점 : 반복문종류. for..of, for, foreach()
+        //nodelist는 모두 사용 가능, collection은 foreach 불가
+
+        /*
+        document.getElementsByClassName();
+        document.getElementsByName();
+        document.getElementsByTagName();
+        */
+
+        
+    </script>
+</body>
+</html>

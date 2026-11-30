@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>제목</title>
+    <style>
+    :root{
+        --font-size:16px;
+        --text-color:#333333;
+        --bg-color:#f5f6fa;
+    }
+
+    *{box-sizing: border-box;}
+
+    body{
+        margin: 0;
+        font-family: Arial, sans-serif;
+        font-size: var(--font-size);
+        color: var(--text-color);
+        background: var(--bg-color);
+    }
+
+    h1,h2,h3,p{
+        margin-top: 0px;
+    }
+
+    a{
+        text-decoration: double;
+        color: inherit;
+    }
+
+    button{
+        cursor: pointer;
+        border: none;
+        color: white;
+        background: rgb(92,92,213);
+    }
+
+    button:hover{
+        opacity: 0.7;
+    }
+
+    .header{
+        background: #9647f0;
+        padding: 20px 20px;
+        text-align: center;
+        color: white;
+    }
+   
+
+    .header, .main, .footer{
+        padding: 20px;
+    }
+    .cards{
+        display:block;
+        gap: 40px;
+    }
+
+    .card{
+        min-width: 600px;
+        border: 1px solid gray;
+        border-radius: 10px;
+        background-color: white;
+        padding: 10px;
+        margin-bottom: 15px;
+        box-shadow: 0 5px 10px #00000010
+    }
+
+    .card:hover{
+        background-color: rgb(31,223,237);
+        color: white;
+    }
+
+    .footer{
+        background: #9647f0;
+        color: white;
+        text-align: center;
+    }
+
+    .footer>div{
+        margin: 0 auto;
+    }
+
+    .footer p{
+        margin-bottom: 0 ;
+    }
+
+    html, body{
+        min-height: 100%;
+    }
+
+    body{
+        min-height: 100wh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .main{
+        flex:1;
+    }
+    .menu{
+        text-align: center;
+        padding: 20px;
+        margin: 0;
+        background: skyblue;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>행복한 학교</h1>
+        <h3>꿈과 희망을 키우는 학교</h3>
+    </header>
+
+    <main class="main">
+        <nav class="menu">
+            <a href="#">학교소개</a>
+            <a href="#">공지사항</a>
+            <a href="#">교육활동</a>
+            <a href="#">학생마당</a>
+        </nav>
+        <h3>학교 소식</h3>
+        <p>우리 학교의 다양한 소식을 확인하세요</p>
+
+        <section class="cards">
+            <article class="card">
+                <h3><strong>공지사항</strong></h3>
+                <h5>2026학년도 학교 행사 안내</h5>
+                <button>자세히 보기</button>
+            </article>
+
+            <article class="card">
+                <h3>교육활동</h3>
+                <h5>학생들의 다양한 체험활동을 소개합니다</h5>
+                <button>자세히 보기</button>
+            </article>
+
+            <article class="card">
+                <h3><strong>학생마당</strong></h3>
+                <h5>학생들의 작품과 활동을 확인하세요</h5>
+                <button>자세히 보기</button>
+            </article>
+        </section>
+    
+        <div>
+            <h2>학교 검색</h2>
+            <input type="text" placeholder="검색어를 입력하세요">
+            <button>검색</button>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div>
+            <p>행복한 학교</p>
+            <p>주소 : 경기도 행복시 학교로 100</p>
+            <p>CopyRight 2026.All Rights Reserved</p>
+        </div>
+    </footer>
+</body>
+</html>

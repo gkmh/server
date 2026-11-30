@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Fetch</h1>
+    <p>
+        <button id="btn" onclick="urlcall()">url 호출</button>
+        <div></div>
+    </p>
+    <script>
+        function urlcall() {
+            fetch("http://localhost:8000/calculate?a=10&b=20&op=%2B")
+            //.then(response=>response.json()) //문자열을 객체화시켜주는 함수 "{}"->{}
+            .then((response)=>{
+                //console.log(response); //객체
+                //console.log(response.text()) //문자열 리턴
+                return response.json(); //넌 객체가 된다....
+            }) //중괄호가 사용된다 : 명령이 두 개 이상이다
+            .then((data)=>{
+                console.log(data); //데이타를 검토
+                console.log(data.a); //데이터 밑 a라는 속성
+                console.log(data.b);
+                console.log(data["op"]); //배열 형식으로 불러옴. .op나 이거나
+                console.log(data["result"]);
+                document.querySelector("div").innerHTML = data; 
+            }) //16행 실행 후 결과는 17행에 전달
+        }
+    </script>
+</body>
+</html>

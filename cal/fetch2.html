@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+       fetch("/myintro")
+       .then(response => response.json())
+       .then(data => {
+            console.log(data); //지금data는 객체
+            data.intro = new Function(`return(${data.intro})`)(); //new Function(`return(${data.intro})`)객체 에 대한 함수()
+            console.log(data);
+            //함수 실행
+            console.log(data.intro.call(data));
+            console.log(data.intro());
+       })
+    </script>
+</body>
+</html>

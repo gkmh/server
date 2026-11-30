@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>파이썬 웹 계산기</title>
+
+<style>
+    body {
+        text-align: right;
+        font-family: Arial;
+    }
+
+    .calculator {
+        width: 280px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #cccccc;
+        border-radius: 10px;
+    }
+
+    #display {
+        width: 95%;
+        height: 50px;
+        font-size: 25px;
+        text-align: right;
+        margin-bottom: 10px;
+    }
+
+    button {
+        width: 60px;
+        height: 55px;
+        margin: 3px;
+        font-size: 20px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>파이썬 웹 계산기</h2>
+
+<div class="calculator">
+    <input type="text" id="display" value="0" readonly>
+    <div id="buttons"></div>
+</div> 
+
+<script>
+// -------------------------
+// 버튼 생성
+// 배열 타입으로 데이터 저장
+let numbers = [
+    "7", "8", "9", "/",
+    "4", "5", "6", "*",
+    "1", "2", "3", "-",
+    "C", "0", "=", "+"
+]; 
+
+let buttonArea = document.getElementById("buttons");
+// 반복문으로 버튼 생성. 데이터는 변해가니까 위에서 따로 만들었고 ㅇㅇ
+for (let i = 0; i < numbers.length; i++) {
+
+    let btn = document.createElement("button");
+    btn.innerText = numbers[i];
+    btn.onclick = function() {
+        press(numbers[i]); //이건 이벤트 처리 함수
+    }; //반복문을 실행하며 번호 붙혀주면서 press 이벤트도 생성
+
+    buttonArea.appendChild(btn); 
+}
+
+// -------------------------
+// 계산기 변수
+// -------------------------
+
+let first = 0;
+let operator = "";
+let newNumber = true; //중요-상태표시변수 (false는 수 고정, true는 흘려보냄)
+let display = document.getElementById("display"); //결과값이 들어가는 곳
+// -------------------------
+// 버튼 처리 함수
+// -------------------------
+function press(value) {
+
+    // 숫자 처리 숫자가 아닌 부분(범위 외)은 처리하지 말라
+    if ("0123456789".includes(value)) {
+        //입력값이 숫자일 경우(true) 이하의 절 실행
+        if (newNumber) {
+            display.value = value;
+            newNumber = false;
+        }
+        else {
+            display.value += value; //문자열로서 누적 11->111
+        }
+    }
+    // 초기화
+    else if (value == "C") {
+
+        display.value = "0";
+        first = 0;
+        operator = "";
+        newNumber = true;
+    }
+
+    // 연산자 처리
+    else if ("+-*/".includes(value)) {
+        //연산자일 경우 이하의 코드 실행
+        first = Number(display.value); //위에 텍스트였던 숫자를 수로 바꿈
+        operator = value;
+        newNumber = true;
+    }
+
+    // 계산 처리
+    else if (value == "=") {
+        //=인 경우. (4경우 중 제일 다름(외부로 나감))
+        let second = Number(display.value);
+
+        // 파이썬 서버에 계산 요청
+        fetch( //uri 파라메다로 값 전달 중
+            "/calculate?a=" + first +
+            "&b=" + second +
+            "&op=" + encodeURIComponent(operator)
+        ) //여기.... 패치덴덴은 걍 외우다시피
+        .then(response => response.json())
+        .then(data => {
+            display.value = data.result;
+            newNumber = true;
+        });
+    }
+}
+</script>
+</body>
+</html>

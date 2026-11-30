@@ -1,0 +1,55 @@
+<diagram program="umletino" version="15.1"><zoom_level>10</zoom_level><element><id>UMLNote</id><coordinates><x>42</x><y>475</y><w>400</w><h>190</h></coordinates><panel_attributes>사용자가 로그인과 회원가입을 추가한 유스케이프 다이어그램 생성
+*사용자는 2부류 (일반, 회원)
+bg=white
+
+
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>372</x><y>195</y><w>100</w><h>30</h></coordinates><panel_attributes>Use case 2
+bg=blue
+연락처 등록
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>372</x><y>245</y><w>100</w><h>30</h></coordinates><panel_attributes>Use case 2
+bg=blue
+전체 연락처 조회
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>372</x><y>345</y><w>100</w><h>30</h></coordinates><panel_attributes>Use case 2
+bg=blue
+연락처 정보수정
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>372</x><y>395</y><w>100</w><h>30</h></coordinates><panel_attributes>Use case 2
+bg=blue
+연락처 삭제
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>212</x><y>205</y><w>180</w><h>130</h></coordinates><panel_attributes></panel_attributes><additional_attributes>10;110;160;10</additional_attributes></element><element><id>Relation</id><coordinates><x>212</x><y>255</y><w>180</w><h>80</h></coordinates><panel_attributes></panel_attributes><additional_attributes>10;60;160;10</additional_attributes></element><element><id>Relation</id><coordinates><x>212</x><y>285</y><w>180</w><h>50</h></coordinates><panel_attributes></panel_attributes><additional_attributes>10;30;160;20</additional_attributes></element><element><id>Relation</id><coordinates><x>212</x><y>305</y><w>180</w><h>70</h></coordinates><panel_attributes></panel_attributes><additional_attributes>10;10;160;50</additional_attributes></element><element><id>Relation</id><coordinates><x>212</x><y>305</y><w>180</w><h>120</h></coordinates><panel_attributes></panel_attributes><additional_attributes>10;10;160;100</additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>372</x><y>295</y><w>100</w><h>30</h></coordinates><panel_attributes>Use case 2
+bg=blue
+연락처 선택 조회
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>652</x><y>175</y><w>120</w><h>40</h></coordinates><panel_attributes>bg=pink
+입력값 검증</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>652</x><y>325</y><w>120</w><h>40</h></coordinates><panel_attributes>입력된 정보 조회
+bg=pink</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>652</x><y>245</y><w>120</w><h>40</h></coordinates><panel_attributes>처리 결과 안내
+bg=pink</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>652</x><y>395</y><w>120</w><h>40</h></coordinates><panel_attributes>삭제확인
+bg=pink</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>462</x><y>175</y><w>210</w><h>50</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;include&gt;&gt;</panel_attributes><additional_attributes>190;20;10;30</additional_attributes></element><element><id>Relation</id><coordinates><x>452</x><y>295</y><w>220</w><h>70</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;include&gt;&gt;</panel_attributes><additional_attributes>200;50;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>462</x><y>325</y><w>210</w><h>50</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;include&gt;&gt;</panel_attributes><additional_attributes>190;20;10;30</additional_attributes></element><element><id>Relation</id><coordinates><x>462</x><y>395</y><w>210</w><h>40</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;include&gt;&gt;</panel_attributes><additional_attributes>190;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>462</x><y>335</y><w>210</w><h>100</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;include&gt;&gt;</panel_attributes><additional_attributes>190;10;10;80</additional_attributes></element><element><id>Relation</id><coordinates><x>462</x><y>195</y><w>210</w><h>90</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;include&gt;&gt;</panel_attributes><additional_attributes>190;70;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>462</x><y>255</y><w>210</w><h>120</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;include&gt;&gt;</panel_attributes><additional_attributes>190;10;10;100</additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>482</x><y>145</y><w>100</w><h>30</h></coordinates><panel_attributes>사진파일 업로드
+bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>422</x><y>145</y><w>80</w><h>70</h></coordinates><panel_attributes>lt=.&gt;
+&lt;&lt;extends&gt;&gt;</panel_attributes><additional_attributes>60;18;10;50</additional_attributes></element><element><id>Relation</id><coordinates><x>462</x><y>255</y><w>210</w><h>180</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;include&gt;&gt;</panel_attributes><additional_attributes>190;10;10;160</additional_attributes></element><element><id>UMLNote</id><coordinates><x>312</x><y>135</y><w>480</w><h>310</h></coordinates><panel_attributes>전화번호부 관리 시스템
+bg=white
+
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>52</x><y>545</y><w>50</w><h>30</h></coordinates><panel_attributes>회원
+
+bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>52</x><y>605</y><w>50</w><h>30</h></coordinates><panel_attributes>일반
+
+bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>222</x><y>605</y><w>50</w><h>30</h></coordinates><panel_attributes>회원가입
+
+bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>222</x><y>545</y><w>50</w><h>30</h></coordinates><panel_attributes>로그인
+
+bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>212</x><y>305</y><w>50</w><h>260</h></coordinates><panel_attributes></panel_attributes><additional_attributes>10;10;30;240</additional_attributes></element><element><id>Relation</id><coordinates><x>92</x><y>545</y><w>150</w><h>40</h></coordinates><panel_attributes></panel_attributes><additional_attributes>10;20;130;20</additional_attributes></element><element><id>UMLActor</id><coordinates><x>162</x><y>275</y><w>60</w><h>120</h></coordinates><panel_attributes>회원 사용자
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>232</x><y>565</y><w>30</w><h>60</h></coordinates><panel_attributes></panel_attributes><additional_attributes>10;10;10;40</additional_attributes></element><element><id>Relation</id><coordinates><x>92</x><y>605</y><w>150</w><h>40</h></coordinates><panel_attributes></panel_attributes><additional_attributes>10;20;130;20</additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>352</x><y>585</y><w>50</w><h>30</h></coordinates><panel_attributes>아이디 중복확인
+
+bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>352</x><y>625</y><w>50</w><h>30</h></coordinates><panel_attributes>패스워드 확인
+
+bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>262</x><y>585</y><w>110</w><h>50</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;include&gt;&gt;</panel_attributes><additional_attributes>90;20;10;30</additional_attributes></element><element><id>Relation</id><coordinates><x>262</x><y>605</y><w>110</w><h>50</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;include&gt;&gt;</panel_attributes><additional_attributes>90;30;10;10</additional_attributes></element></diagram>

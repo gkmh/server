@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body id="body">  
+</body>
+<script>
+    let body=document.getElementById("body") //let : 문법을 엄격하게 뭐시기하는 뭐시기
+    let button=document.createElement("button")
+    button.innerText="1" //버튼 속성의 값 : 1 설정
+    body.appendChild(button)
+
+    //이벤트 처리. 얘는 ()니까 이미 정의된 함수 호출
+    button.addEventListener(
+        "mouseover",function() {
+            //alert("버튼을 눌렀네요.");
+            button.style.backgroundColor="red"
+        }
+    );
+     button.addEventListener(
+        "mouseout",function() {
+            //alert("버튼을 눌렀네요.");
+            button.style.backgroundColor="#ffffff" //와 색깔도 논이 있네
+        }
+    );
+    //이벤리스너함수 호출. {}는 함수 만들 때 혹은 if for등 제어문 만들 때 사용. 
+    //1. 무언가 할 때(클릭 등) 2. 함수를 정의할 때(익명함수 등)
+    //문법은 1.발생할 이벤트, 2.이벤트 했을 떄 뭘 하라 정의하는 입력값2개
+</script>
+</html>

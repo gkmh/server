@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="get" action="/login.proc.html">
+    <fieldset>
+        <legend>로그인(get)</legend>
+        <label for="id">아이디</label>
+        <input type="text" name="id" id="id" placeholder="아이디 입력">
+        <p></p>
+        <label for="password">패스워드</label>
+        <input type="password" name="password" id="password" placeholder="패스워드 입력">
+        <p></p>
+        <input type="submit" value="로그인">
+        
+    </fieldset>
+    </form>
+    <style>
+        /* flex 기본은 100%. 이지만 픽셀 처리(크기 지정)시 해당 픽셀대로. */
+        .wrap{display: flex; width:240px; border: 1px solid red;}
+        .input{width:180px;}
+        .wrap>input[type="submit"]{width: 60px;}
+    </style>
+    <form method="post" action="/login.proc.html">
+    <fieldset>
+        <legend>로그인(post)</legend>
+        <div class="wrap">
+        <div class="input">
+        <input type="text" name="id" id="id" placeholder="아이디 입력">
+        <input type="password" name="password" id="password" placeholder="패스워드 입력">
+        </div>
+        <input type="submit" value="로그인">
+        </div>
+    </fieldset>
+    </form>
+
+    <style>
+        .wrap2{display: flex;}
+        /* 하위 태그가 %를 사용할 때, 상위 태그의 덩치에 비례하는 것으로 취급한다 */
+        .input2{width: 80%;}
+        .input2>input{width: 96%;}
+        .wrap2>input[type="submit"]{width: 15%;}
+    </style>
+    <form method="post" action="/login.proc.html">
+    <fieldset>
+        <legend>로그인(post)</legend>
+        <div class="wrap2">
+        <div class="input2">
+        <input type="text" name="id" id="id" placeholder="아이디 입력">
+        <input type="password" name="password" id="password" placeholder="패스워드 입력">
+        </div>
+        <input type="submit" value="로그인">
+        </div>
+    </fieldset>
+    </form>
+
+   
+</body>
+</html>

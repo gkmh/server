@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="h1" class="myclass"></h1>
+</body>
+<script>
+const h1=document.getElementById("h1");
+h1.setAttribute("message","내가 만든 속성"); //기본 속성은 아니지만 dataset형식도 아님
+h1.classList.add("myclass2");
+h1.setAttribute("data-user-id", "admin"); //set하겠다. d-u-i를, admin 값을 넣어서.
+//dataset형식으로 속성 만들고(data-@ 문법)
+console.log(h1);
+console.log(h1.dataset.userId); // dataset 형식으로 데이터를 가져옴(data- 부분 떼고, 카멜케이스 방식으로 기입)
+</script>
+</html>

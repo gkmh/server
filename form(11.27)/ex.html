@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+     <style>
+        .form{display: flex;}
+        /* 하위 태그가 %를 사용할 때, 상위 태그의 덩치에 비례하는 것으로 취급한다 */
+        .ul{width: 80%;}
+
+        .wrap >li{width: 90%;
+        justify-content: center;
+        list-style: none;}
+
+        .li[type="button"]{
+            background-color: purple;
+        color: black;}
+        *{
+            border: 1px solid red;
+        }
+    </style>
+    <form method="post" action="/login.proc.html">
+  
+        <span>Login</span>
+    <ul class="wrap">
+        <li type="text" name="id" id="id" placeholder="Email"></li>
+        <li type="password" name="password" id="password" placeholder="Password"></li>
+        <li type="checkbox" value="아이디 저장하기"></li>
+        <li type="submit" value="login"></li>
+        
+    </ul>
+    
+    </form>
+    </header>
+</body>
+</html>

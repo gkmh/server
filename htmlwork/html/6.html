@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            border: 1px solid red;
+            letter-spacing: 1px;
+            word-spacing: 3px;
+            line-height: 1.3;
+            margin-bottom: 20px;
+            /* 한 칸을 넘어갈 경우 감싸지 않음. (오버플로우 발생 가능. 
+            글자가 border을 넘친다. 박스에서 글자가 넘치지 않는 게 기본값.) */
+            white-space: nowrap;
+            /* 박스를 넘쳐나는 글이 보이지 않게 숨김 */
+            overflow: hidden;
+            /* 얘네 둘은 거의 쌍으로 쓰임 */
+            /* 기사 내용에서 제목과 글이 있을 경우
+            제목이 길면 넘치는 문제 발생 */
+            text-overflow: ellipsis;
+            /* 글자가 넘치는 부분에 ... 으로 채움 */
+        }
+    </style>
+</head>
+<body>
+    <div>
+        나는 별을 좋아합니다. <br>
+        별 빛 속의 그 빛을 통하여 누군가의 행복을 느끼기를 바랍니다. <br>
+        이 시화집은 내 안에 잠시 멈춰 서서, <br>
+        작고 여린 것들의 목소리를 듣게 만들었습니다. <br> 
+        내 글과 그림은 우러러 보는 마음의 높이와 흔들리는 영혼의 여백에서 태어납니다. <br>
+    </div>
+</body>
+</html>

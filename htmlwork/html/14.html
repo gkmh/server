@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+         
+        .container{
+            display: flex;
+            gap: 0px;
+            flex-wrap:nowrap; 
+        }
+        .box{
+            min-width: 60px;
+            height: 60px;
+            background-color: aqua;
+            margin: 10px;
+            display: table-row-group;
+            justify-content:center;
+            align-items: center;
+            font-size: 8px;
+        }
+        i{
+            font-size: 25px;
+            justify-items: center;
+            color: blue;
+            height: 40px;
+            width: 60px;
+        }
+        div{
+            border: 1px solid black;
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            line-height: 50px;
+            font-size: 30px;
+            color: gray;
+            font-weight: bold;
+            border-radius: 50%;
+        }
+        .div2{
+            margin: 10px;
+            width: 50px;
+            height: 10px;
+            text-align: center;
+            line-height: 50px;
+            font-size: 20px;
+            background-color: aqua;
+            font-weight: bold;
+        }
+        input{
+            background-color: gray;
+            border: none;
+            width: 300px;
+            height: 50px;
+            border-radius: 25px;
+        }
+        
+        .ul1{
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            gap: 8px;
+            flex-direction: row;
+            justify-content:left;
+            min-width: 30px;
+            height: 20px;
+            align-items: center;
+            font-size: 8px;
+        }
+        .ul2{
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            gap: 8px;
+            justify-content:right;
+            min-width: 30px;
+            height: 20px;
+            align-items: center;
+            font-size: 8px;
+        }
+        .ul3{
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            justify-content:left;
+            min-width: 30px;
+            height: 40px;
+            align-items: center;
+            font-size: 16px;
+        }
+        .ul4{
+            margin: 0;
+            padding: 0;
+            background-color: aqua;
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            justify-content:center;
+            min-width: 30px;
+            height: 20px;
+            align-items: center;
+            font-size: 12px;
+        }
+        .li{
+             display: inline;
+             gap: 8px;
+        }
+        .search-box{
+            position: relative;
+        }
+        .search-box input{
+            width: 200px;
+            height:15px;
+        }
+        .search-box i{
+            position: absolute;
+            left: 540px;
+            top:3px;
+        }
+    </style>
+</head>
+<body>
+    <p>이 누리집은 대한민국 공식 전자정부 누리집입니다.</p>
+
+     <ul class="ul1" style="border:1px solid blue">
+            <li>마포구청</li>
+            <li>보건소</li>
+            <li>평생학습포털</li>
+            <li>동주민센터</li>
+            <li>문화관광</li>
+            <li>마포청년정보</li>
+            <li>교육의 달</li>
+            <li>마포구의회</li>
+        </ul>
+
+     <ul class="ul2" style="border:1px solid blue">
+            <li>구청소식 문자알림</li>
+            <li>로그인</li>
+            <li>마이페이지</li>
+            <li>언어선택</li>
+        </ul>
+
+     <ul class="ul3" style="border:1px solid blue">
+            <li>다시뛰는 마포! 함께하는 미래</li>
+     </ul>
+
+     <ul class="ul4 search-box" style="border:1px solid blue">
+            <li>전자민원창구</li>
+            <li>소통과 참여</li>
+            <li>열린행정</li>
+            <li>마포구 소개</li>
+            <li>분야별 정보</li>
+            <li><input type="text" name="" id="">
+        <i class="fa-solid fa-magnifying-glass"></i></li>
+        </ul>
+
+    <div class="container">
+        <div2 class="box">
+            <i class="fa-solid fa-wheelchair"></i>
+            사회복지</div2>
+        <div2 class="box">
+            <i class="fa-solid fa-house-circle-check"></i>
+            안전마포</div2>
+        <div2 class="box">
+            <i class="fa-solid fa-circle-dollar-to-slot"></i>
+            일자리/경제</div2>
+        <div2 class="box">
+            <i class="fa-solid fa-school"></i>
+            교육/생활체육</div2>
+        <div2 class="box">
+            <i class="fa-solid fa-square-parking"></i>
+            교통/주차</div2>
+        <div2 class="box">
+            <i class="fa-solid fa-tree"></i>
+            환경/재활용</div2>
+        <div2 class="box">
+            <i class="fa-solid fa-building"></i>
+            건축/부동산</div2>
+        <div2 class="box">
+            <i class="fa-solid fa-dog"></i>
+            동물복지</div2>
+        <div2 class="box">
+            <i class="fa-solid fa-hospital"></i>
+            건강정보</div2>
+        <div2 class="box">
+            <i class="fa-solid fa-children"></i>
+            아동친화</div2>
+        <div2 class="box">
+            <i class="fa-solid fa-school-flag"></i>
+            베이비시터하우스 어린이집</div2>
+    </div>
+</body>
+</html>

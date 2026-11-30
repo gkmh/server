@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/fast-xml-parser@5.12.1/lib/fxp.min.js"></script>
+    <style>
+        /*
+        frame을 생각하라.
+        줄바꿈이 있는 태그(span2개를 div를 묶어라)
+        한라인에 몇개의 조각으로 이루어져 있는지 확인하라
+        display의 flex, juntify-content(세로정렬), flex-direction(column), align-item(가로정렬)        
+        */
+        .wrap{
+            display: flex;
+            justify-content: space-between;
+        }
+        .pic>img{
+            border-radius: 50%;
+            object-fit: cover;
+            border-radius: 1px solid black;
+        }
+        .content{
+            display: flex;
+            flex-direction: column;
+        }
+        /* 너비를 맞춰야하는 문제 */
+        .pic{width:auto}
+        .content{width: 80%;}
+        .arrow{width:5%}
+
+        .content{
+            justify-content: center;
+        }
+        /* 화살표 태그를 세로 가로 중앙정렬 */
+        .arrow{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        /* 기타설정 : 마진, 패딩을 이용한 간격조절 */
+        .content{
+            padding-left: 10px;
+        }
+        .content > span{
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        //데이터를 준비(json-xmlhttprequest 객체 활용)
+        xhttp = new XMLHttpRequest();
+        xhttp.open("get", "/phonebook/phonebook.xml");
+        xhttp.send();
+        xhttp.onload = function(){
+            data = xhttp.responseText; //수신 테이터(json 형태)
+            console.log(data);
+        
+        //xml 파싱(parse-분석)
+        const xml = new DOMParser(); //xml을 분석하기 위한 객체
+        const doc=xml.parseFromString(data, "text/xml"); //xml 도큐먼트
+        console.log("xml 분석", doc.getElementsByTagName("name"));
+        console.log("xml 분석", doc.getElementsByTagName("name")[0].innerHTML);
+        console.log("xml 분석", doc.getElementsByTagName("name")[0].textContent);
+
+        // let names = doc.getElementsByTagName("name");
+        // let tels = doc.getElementsByTagName("tel");
+        // 위 내용처럼 처리하면 변수를 2개 사용해야하므로 객체 형태로 한번에 변환처리한다.
+        // fast-xml-parser 라이브러리 확인
+        // const {XMLParser} = require("fast-xml-parser");
+        const xmlparser = new fxp.XMLParser();
+        let obj = xmlparser.parse(data); //xml을 json object로 변경
+        console.log("xml->json",obj);
+        obj = obj["phonebooks"]["phonebook"]; //대배열 내의 배열로 들어가 5개 값 출력
+        //백쿼터를 사용하여 줄바꿈 문자열로 처리하고 해당문자는 폰북리스트의 1개 영역을 구현한 사항
+        const body = document.querySelector("body");
+        //pb문자열을 5번 반복
+        for(let i=0; i<obj.length; i++){
+            const name=obj[i]["name"];
+            const tel=obj[i]["tel"];
+            console.log(name,tel);
+            // 파일명 물음표 속성 이꼴 값 앤드
+            const pb=`<div class="wrap" onclick="location.href='phonebook_proc.html?img=https://i.namu.wiki/i/Lb7eKtk4XxDx_iQyGhkNaWvIjxuf7Sru1ok3d3F8XON6nZKgf5hqo2rfL2GPH-jVNjouxR7qkRJha84kRU1tyA.webp&name=${name}&tel=${tel}'">
+                <div class="pic"><img src="https://i.namu.wiki/i/Lb7eKtk4XxDx_iQyGhkNaWvIjxuf7Sru1ok3d3F8XON6nZKgf5hqo2rfL2GPH-jVNjouxR7qkRJha84kRU1tyA.webp" alt="사진" width="100px" height="100px"></div>
+                <div class="content"><span>${name}</span><span>${tel}</span></div>
+                <div class="arrow"><span>&lt</span></div>
+                </div>`
+            body.innerHTML+=pb+"<hr>";
+        }
+    }
+    </script>
+</body>
+</html>

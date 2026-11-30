@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="btn">테이블에 행 추가</button>
+    <table border="1" id="table">
+        <tr>
+            <td>번호</td>
+            <td>제목</td>
+            <td>조회수</td>
+            <td>작성자</td>
+        </tr>
+    </table>
+    <script>
+        //작업 순서를 먼저 작성
+        /* 
+        1. 버튼 누르면 테이블에 행이 추가되는 코드
+        2. 버튼 누르면? =이벤트(객체를 얻고 나야 가능함)
+        3. 테이블에 행 추가? =객체를 얻은 후 tr을 생성, td를 입력.
+        */ 
+        //사전에 객체를 얻는 작업
+        btn=document.getElementById("btn");
+        table=document.getElementById("table");
+        var i=0;
+        btn.addEventListener("click", ()=>{
+            iv=i;
+            for(; i<iv+5; i++){
+            //tr을 생성 혹은 행 추가
+            const row=table.insertRow();
+            //row를 반환받은 이유 : td 생성/추가해야 하니까. 객체가 있어야 구분이 가능함
+            const cell1=row.insertCell();
+            const cell2=row.insertCell();
+            const cell3=row.insertCell();
+            const cell4=row.insertCell();
+            //이건 왜 반환하는데 : td 안에 값을 넣어줘야 하니까
+            cell1.textContent=i;
+            cell2.textContent="제목 추가됨";
+            cell3.textContent="1";
+            cell4.textContent="홍길동";
+            }
+        });
+    </script>
+</body>
+</html>

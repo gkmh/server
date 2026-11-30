@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    
+</body>
+<script defer>
+        const all = document.querySelectorAll("html"); //all 객체가 NodeList[html]이랑 같은 거임
+        console.log(all);
+        console.log(all[0]);
+        //console.log(all[0].item()); //접근오류 발생(함수 없음)
+        //html파일 실행은 위에서 아래로 실행되므로 현재를 기준으로 body는 읽지 못한 상태임
+        console.log(all.item(0)); //모든 객체를 all 객체가 가지고 있고 item 함수를 통해 객체를 읽을 수 있다
+
+        // console.log(all[0].querySelector("body")); //null
+        //head의 객체 얻기는 ㄱㄴ body는 불가. 실행 시점이 body 전이니까.
+        // <script defer>(x) 스크립트를 body에 삽입하면 되긴 함
+        console.log(all[0].querySelector("body")); //얘도 null
+        console.log(all.item(0).querySelector("body")); // 스트립트를 head에 썼으니까 애는 ok
+        
+        const body = all.item(0).querySelector("body");
+        //비어있는 바디에 코드로써 값을 입력하자
+        const h3 = document.createElement("h3");
+        
+        h3.textContent = "제목을 코드로 삽입합니다";
+        h3.id="myh3";
+        //h3.name="myhh3"; //name은 예약어
+        h3.dataset.name="myhh3"; //사용자 정의 name
+        h3.setAttribute("name","myhh3"); //setAttribute는 속성은 *생성* 하는 함수. 사용자가 창작할 수 있는 거임~
+
+        h3.className="myhhh3";
+        h3.style="border:1px solid red";
+        //<>의 기본 속성.... id/ class(Name)/ style/ onclick 등등
+        // f12에서 name은 보이지 않음....
+        body.appendChild(h3);
+        console.log(h3);
+        console.log(h3.getAttribute("class"));
+        
+    </script>
+</html>

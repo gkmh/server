@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+       
+        body{
+            margin:0 auto;
+        }
+        .header{
+            display: flex;
+            justify-content: space-between;
+            color: white;
+            background: rgb(5,5,75);
+        }
+        .header_logo{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30%;
+            justify-content: left;
+        }
+        *{
+            box-sizing: border-box;
+            color: white;
+        }
+        .nav{
+            padding: 0px;
+            gap: 10px;
+            display: flex;
+            list-style: none;
+        }
+        .nav>li{
+            padding: 12px 8px;
+        }
+        .nav li:hover{
+            background-color: white;
+            color: black;
+            border-radius: 7px;
+        }
+        .menu{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0px;
+        
+        }
+      
+        .menu-bar{
+            display: none;
+        }
+        
+        @media(max-width : 768px){
+            .header, .nav{
+            flex-direction : column;
+            align-items: center;
+            }
+        }
+        /* *{
+            border: 1px solid red;
+            color: white;
+        } */
+        a{
+            color: white;
+            padding: 12px 8px;
+        }
+        .logo{
+            display: flex;
+            align-items: center;
+            /*align-items: center; 아래의 태그를 세로 중앙정렬한다. 저스티파이는 가로중앙정렬. */
+            list-style: none;
+        }
+        .fa-burger{
+            font-size: 30px;
+        }
+/* 폰트 관련 속성은 상속이 일어남. 하지만 a 태그(a href 그거)는 별도로 처리함 */
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar_logo">
+            <i class="fa-brands fa-accusoft"></i>
+            <span>MYOUNGJI</span>
+        </div>
+   
+        <ul class="navbar_menu">
+            <li>회사소개</li>
+            <li>사업안내</li>
+            <li>예약안내</li>
+            <li>갤러리</li>
+            <li><a href="board.html">게시판</a></li>
+        </ul>
+   
+        <ul class="navbar_icon">
+            <li><i class="fa-solid fa-envelope"></i></li>
+            <li><i class="fa-solid fa-camera"></i></li>
+            <li><i class="fa-solid fa-user-plus"></i></li>
+        </ul>
+
+        <i class="fa-solid fa-bars menu-bar"></i>
+
+    </header>
+    
+</body>
+</html>

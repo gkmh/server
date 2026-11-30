@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts</title>
+    <script src="https://cdn.jsdelivr.net/npm/fast-xml-parser@5.12.1/lib/fxp.min.js"></script>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .phone-container {
+            width: 300px;
+            background: white;
+            border: 8px solid #555;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .header {
+            height: 50px;
+            background: #4a4a4a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .header h1 { font-size: 18px; }
+
+        .add-btn {
+            position: absolute;
+            right: 15px;
+            background: #007aff;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .search-box { padding: 8px 12px; background: #e5e5e5; }
+
+        .search-input {
+            width: 100%;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .main-content {
+            display: flex;
+            max-height: 520px;
+            overflow-y: auto;
+        }
+
+        .contact-list { flex: 1; }
+
+        .group-header {
+            background: #cfc2c0;
+            padding: 3px 15px;
+            font-size: 14px;
+        }
+
+        .wrap {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #ccc;
+            cursor: pointer;
+            background: white;
+        }
+
+        .wrap:hover { background: #f9f9f9; }
+
+        .pic {
+            width: 44px;
+            height: 44px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .pic img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .name { font-size: 16px; color: black; }
+        .tel { font-size: 12px; color: black; }
+        .arrow { font-size: 14px; padding: 0 5px; }
+
+        .alphabet-index {
+            width: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 0;
+            font-size: 9px;
+            border-left: 1px solid #eee;
+            background: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="phone-container">
+    <div class="header">
+        <h1>Contacts</h1>
+        <div class="add-btn">+</div>
+    </div>
+
+    <div class="search-box">
+        <input type="text" class="search-input" placeholder="Q Search">
+    </div>
+
+    <div class="main-content">
+        <div class="contact-list" id="contactList"></div>
+        <div class="alphabet-index" id="atoz"></div>
+    </div>
+</div>
+
+<script>
+    // A~Z 알파벳 생성
+    const atoz = document.getElementById("atoz");
+
+    for (let i = 65; i <= 90; i++) {
+        atoz.innerHTML += `<span>${String.fromCharCode(i)}</span>`;
+    }
+
+    // XML 데이터 불러오기
+    const xhttp = new XMLHttpRequest();
+
+    xhttp.open("GET", "/phonebook/phonebook.xml");
+    xhttp.send();
+
+    xhttp.onload = function() {
+
+        const parser = new fxp.XMLParser();
+        const data = parser.parse(xhttp.responseText);
+        let list = data.phonebooks.phonebook;
+
+        if (!Array.isArray(list)) {
+            list = [list];
+        }
+
+        const contactList = document.getElementById("contactList");
+        const imgUrl = "https://i.namu.wiki/i/Lb7eKtk4XxDx_iQyGhkNaWvIjxuf7Sru1ok3d3F8XON6nZKgf5hqo2rfL2GPH-jVNjouxR7qkRJha84kRU1tyA.webp";
+
+        let html = "";
+        let group = "";
+
+        list.forEach(function(contact) {
+
+            const name = contact.name;
+            const tel = contact.tel;
+            const first = name.charAt(0).toUpperCase();
+
+            if (first !== group) {
+                group = first;
+                html += `<div class="group-header">${group}</div>`;
+            }
+
+            html += `
+                <div class="wrap"
+                    onclick="location.href='phonebook_proc.html?img=${encodeURIComponent(imgUrl)}&name=${encodeURIComponent(name)}&tel=${encodeURIComponent(tel)}'">
+
+                    <div class="pic">
+                        <img src="${imgUrl}">
+                    </div>
+
+                    <div class="content">
+                        <span class="name">${name}</span>
+                        <span class="tel">${tel}</span>
+                    </div>
+
+                    <div class="arrow">&gt;</div>
+                </div>
+            `;
+        });
+
+        contactList.innerHTML = html;
+    };
+</script>
+
+</body>
+</html>
